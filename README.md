@@ -598,3 +598,41 @@ Not built — noted as a gap rather than adding a reason-code field speculativel
 traffic, has no on-call or incident process, and — per the platform constraints above —
 has never delivered a production OTP to a real recipient. The measured results come from
 a deterministic simulation, not from production telemetry.
+
+### Local OTP routing demo
+
+The public demo uses the existing API, Postgres demo policy, and Redis session storage. It generates and verifies a simulated code on the server and shows delivery in the browser; it never calls messaging providers or uses a phone number. It does not change the production verification endpoints. Counters last for the open demo session (up to 30 minutes of inactivity).
+
+Start Docker Desktop and configure the root `.env` with the required local database, Redis, and cryptographic settings from `.env.example`. No Meta or Twilio credentials are needed. With Node 22 and pnpm installed, run once from the repository root:
+
+```powershell
+docker compose up -d postgres redis
+pnpm install
+pnpm --filter @otp-router/db db:migrate
+pnpm --filter @otp-router/api seed:demo
+```
+
+`seed:demo` activates the demo account's routing policy; run it against a local database. Then start the API and UI together:
+
+```powershell
+pnpm dev:demo
+```
+
+Open http://localhost:5173/ . The demo uses the seeded policy with no phone-specific capability or delivery history; the existing router determines the displayed order. The worker and messaging providers are not needed for the simulated delivery.
+
+If another PostgreSQL instance is using port 5432, use a different host port and set
+the database URL for the current PowerShell session before running the commands above.
+For example, when `.env` points to `localhost:5432`:
+
+```powershell
+$env:POSTGRES_HOST_PORT = '55432'
+$demoDatabaseLine = Get-Content .env | Where-Object { $_ -match '^DATABASE_URL=' } | Select-Object -First 1
+$env:DATABASE_URL = $demoDatabaseLine.Substring('DATABASE_URL='.Length) -replace 'localhost:5432/', 'localhost:55432/'
+docker compose up -d --force-recreate --wait postgres redis
+pnpm --filter @otp-router/db db:migrate
+pnpm --filter @otp-router/api seed:demo
+pnpm dev:demo
+```
+
+The Compose recreation preserves the existing named volumes. Set these variables again
+in a new PowerShell session before starting the demo or recreating the services.

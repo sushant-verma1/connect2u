@@ -23,6 +23,7 @@ import { registerAuthRoutes } from "./routes/auth.js";
 import { registerGoogleAuthRoutes } from "./routes/auth-google.js";
 import { registerDeadLetterRoutes } from "./routes/dead-letters.js";
 import { registerDemoRoutes } from "./routes/demo.js";
+import { registerOtpDemoRoutes } from "./routes/otp-demo.js";
 import { registerHealthRoutes } from "./routes/health.js";
 import { registerKeysRoutes } from "./routes/keys.js";
 import { registerMetaWebhookRoutes } from "./routes/meta-webhook.js";
@@ -109,6 +110,7 @@ export async function buildApp(
   // every call.
   if (await findAccountById(pg, DEMO_ACCOUNT_ID)) {
     registerDemoRoutes(app, pg, redis);
+    registerOtpDemoRoutes(app, pg, redis);
   }
 
   // R13.2: the dashboard's credential — disjoint route set from apiKeyAuth's (§2 of

@@ -38,9 +38,9 @@ export function buildChannelChain(requested: readonly Channel[] | undefined): re
  * caller (apps/worker) is the one that knows which channels have actually been
  * attempted; this just picks the first one in the chain that isn't in that list.
  */
-export function nextChannel(
-  chain: readonly Channel[],
+export function nextChannel<T extends string>(
+  chain: readonly T[],
   attemptedChannels: readonly string[],
-): Channel | null {
+): T | null {
   return chain.find((channel) => !attemptedChannels.includes(channel)) ?? null;
 }

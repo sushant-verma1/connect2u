@@ -14,6 +14,22 @@ export type RankByScoreResult = Readonly<{
   decisionLog: readonly DecisionLogEntry[];
 }>;
 
+/** Shared stable ranking for channel sets, including simulation-only channels. */
+export function rankChannels<T extends string>(
+  channels: readonly T[],
+  scores: readonly { channel: T; verificationRate: number; p50Ms: number | null }[],
+): T[] {
+  const byChannel = new Map(scores.map((score) => [score.channel, score]));
+  return [...channels].sort((a, b) => {
+    const scoreA = byChannel.get(a);
+    const scoreB = byChannel.get(b);
+    const rateA = scoreA?.verificationRate ?? UNSCORED_VERIFICATION_RATE;
+    const rateB = scoreB?.verificationRate ?? UNSCORED_VERIFICATION_RATE;
+    if (rateA !== rateB) return rateB - rateA;
+    return (scoreA?.p50Ms ?? UNSCORED_P50_MS) - (scoreB?.p50Ms ?? UNSCORED_P50_MS);
+  });
+}
+
 /** R3.7/R3.8: stage ③ — orders by verification rate (never delivery rate; the caller
  * scopes `channelScores` to the routing input's country before this ever runs),
  * tie-broken on p50 time-to-verify. Scores are read here, never computed here — that's
@@ -22,18 +38,13 @@ export function rankByScore(
   candidates: readonly CandidateChannel[],
   channelScores: readonly ChannelScoreRecord[],
 ): RankByScoreResult {
-  const byChannel = new Map(channelScores.map((score) => [score.channel, score]));
-
-  const ranked = [...candidates].sort((a, b) => {
-    const scoreA = byChannel.get(a.channel);
-    const scoreB = byChannel.get(b.channel);
-    const rateA = scoreA?.verificationRate ?? UNSCORED_VERIFICATION_RATE;
-    const rateB = scoreB?.verificationRate ?? UNSCORED_VERIFICATION_RATE;
-    if (rateA !== rateB) return rateB - rateA;
-    const p50A = scoreA?.p50Ms ?? UNSCORED_P50_MS;
-    const p50B = scoreB?.p50Ms ?? UNSCORED_P50_MS;
-    return p50A - p50B;
-  });
+  const ordered = rankChannels(
+    candidates.map((candidate) => candidate.channel),
+    channelScores,
+  );
+  const ranked = [...candidates].sort(
+    (a, b) => ordered.indexOf(a.channel) - ordered.indexOf(b.channel),
+  );
 
   const decisionLog: DecisionLogEntry[] =
     ranked.map((c) => c.channel).join() === candidates.map((c) => c.channel).join()

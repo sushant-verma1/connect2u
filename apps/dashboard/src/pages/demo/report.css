@@ -1,0 +1,407 @@
+﻿.report-link {
+  position: fixed;
+  z-index: 5;
+  bottom: 28px;
+  left: max(24px, 5vw);
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  border: 1px solid #c7d9c5;
+  border-radius: 9px;
+  padding: 12px 15px;
+  color: #234a37;
+  background: #fbfdf8;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 6px 18px #21392710;
+}
+.report-link:hover {
+  background: #eaf4e3;
+}
+.report-page {
+  min-height: 100vh;
+  background: #0d0e0d;
+  color: #f1f3ef;
+  font-family: "DM Sans", sans-serif;
+}
+.report-wrap {
+  max-width: 1120px;
+  margin: auto;
+  padding: 30px 32px 80px;
+}
+.report-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #858c85;
+}
+.report-back,
+.report-end a,
+.report-empty a {
+  color: #b5d3bc;
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 0;
+}
+.report-heading {
+  padding: 90px 0 55px;
+}
+.report-kicker {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #80b38c;
+  letter-spacing: 0.16em;
+}
+.report-kicker span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #46cd83;
+  box-shadow: 0 0 0 4px #46cd8322;
+}
+.report-heading h1 {
+  font:
+    700 clamp(44px, 6vw, 72px)/1.02 "Space Grotesk",
+    sans-serif;
+  letter-spacing: -0.06em;
+  margin: 24px 0 14px;
+}
+.report-heading h1 span {
+  color: #7e9c82;
+}
+.report-heading p,
+.report-section-title p,
+.report-loading {
+  color: #999f99;
+  font-size: 14px;
+}
+.report-section-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 45px 0 16px;
+}
+.report-section-title > span {
+  font:
+    600 10px "Space Grotesk",
+    sans-serif;
+  color: #76b489;
+}
+.report-section-title h2 {
+  font:
+    600 19px "Space Grotesk",
+    sans-serif;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+.report-section-title p {
+  margin: 0 0 0 auto;
+  font-size: 11px;
+}
+.report-panel {
+  background: #181a18;
+  border: 1px solid #323632;
+  border-radius: 19px;
+  padding: 25px;
+}
+.report-panel-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  color: #adb4ac;
+}
+.report-activity {
+  max-width: none;
+  padding: 20px 0 26px;
+  color: #f1f3ef;
+}
+.report-activity h2 {
+  color: #f1f3ef;
+  font-size: 15px;
+  align-self: flex-start;
+}
+.report-activity li > span:first-child,
+.report-activity li span.ml-1 {
+  color: #b2b8b1;
+}
+.report-activity ul {
+  min-width: 180px;
+}
+.report-activity .activity-ring-track {
+  color: #343a36;
+}
+.activity-percent {
+  color: #b9c0b9;
+  font-size: 12px;
+  font-weight: 500;
+}
+.activity-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+}
+.activity-center strong {
+  font:
+    700 40px "Space Grotesk",
+    sans-serif;
+  color: #f3f6f2;
+  line-height: 1;
+}
+.activity-center span {
+  color: #9da59d;
+  font-size: 10px;
+  margin-top: 5px;
+}
+.report-summary,
+.recommend-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  border-top: 1px solid #373d37;
+  padding-top: 22px;
+}
+.report-summary > div,
+.recommend-metrics > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.report-summary span,
+.recommend-metrics span,
+.recommend-header > div > span {
+  font-size: 10px;
+  font-weight: 700;
+  color: #9ba59c;
+  letter-spacing: 0.08em;
+}
+.report-summary strong .report-count,
+.report-summary strong .report-count span,
+.recommend-metrics strong .report-count,
+.recommend-metrics strong .report-count span {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+.report-summary strong,
+.recommend-metrics strong {
+  font:
+    600 27px "Space Grotesk",
+    sans-serif;
+  color: #f2f4f1;
+}
+.report-summary .report-green,
+.recommend-metrics .report-green {
+  color: #43d187;
+}
+.recommend-metrics .report-blue {
+  color: #65b3f7;
+}
+.report-caption {
+  color: #929c94;
+  font-size: 11px;
+  line-height: 1.6;
+  margin: 20px 0 0;
+}
+.recommend-header {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  margin-bottom: 22px;
+  padding-right: 125px;
+}
+.recommendation { position: relative; }
+.fresh-test {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  padding: 9px 13px;
+  border: 1px solid #3b6b4e;
+  border-radius: 8px;
+  background: #20382a;
+  color: #b8efcd;
+  font: 700 11px "DM Sans", sans-serif;
+  cursor: pointer;
+}
+.fresh-test:hover { background: #2b5038; }
+.fresh-test:disabled { opacity: 0.6; cursor: wait; }
+.fresh-test-error { color: #ff9e9e; font-size: 12px; }
+.recommend-icon {
+  width: 62px;
+  height: 62px;
+  flex: 0 0 62px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  background: #20382a;
+  color: #48d58c;
+  font-size: 30px;
+}
+.recommend-icon svg { width: 30px; height: 30px; }
+.recommend-icon.sms { background: #1b3443; color: #62b8ef; }
+.recommend-icon.email { background: #40391e; color: #eacb62; }
+@media (max-width: 600px) {
+  .recommendation { padding-top: 75px; }
+  .recommend-header { padding-right: 0; }
+}
+.recommend-header h3 {
+  margin: 4px 0;
+  font:
+    700 24px "Space Grotesk",
+    sans-serif;
+  letter-spacing: -0.04em;
+}
+.recommend-header p {
+  margin: 0;
+  color: #9ea69e;
+  font-size: 12px;
+}
+.recommend-metrics {
+  grid-template-columns: 1fr 1fr;
+  padding-bottom: 20px;
+}
+.recommend-order {
+  background: #0d0f0d;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+}
+.recommend-order > span {
+  display: block;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  color: #dbe6db;
+}
+.recommend-order > div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0 8px;
+}
+.order-part {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.order-part i {
+  font-style: normal;
+  color: #a8b6a9;
+}
+.order-part b {
+  border: 1px solid #3b6b4e;
+  border-radius: 8px;
+  padding: 10px 15px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.recommend-order small {
+  color: #9ba59b;
+  font-size: 11px;
+}
+.report-end {
+  margin-top: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.report-end span {
+  color: #6f7a70;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+}
+.report-empty {
+  border: 1px solid #323632;
+  border-radius: 14px;
+  background: #181a18;
+  padding: 28px;
+  color: #cbd4ca;
+}
+.report-empty a {
+  display: block;
+  margin-top: 15px;
+}
+@media (max-width: 600px) {
+  .report-wrap {
+    padding: 25px 20px 55px;
+  }
+  .report-heading {
+    padding: 70px 0 30px;
+  }
+  .report-section-title {
+    flex-wrap: wrap;
+  }
+  .report-section-title p {
+    width: 100%;
+    margin: 0 0 0 28px;
+  }
+  .report-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .report-panel {
+    padding: 20px;
+  }
+  .report-end {
+    gap: 20px;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .report-header > span {
+    display: none;
+  }
+}
+@media (max-width: 360px) {
+  .report-wrap {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .report-panel {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}
+.recommend-metrics {
+  grid-template-columns: repeat(3, 1fr);
+}
+.recommend-metrics .report-yellow {
+  color: #f0ca59;
+}
+.report-page .spending-report {
+  max-width: 430px;
+  margin: 25px auto;
+  background: #101310;
+  border-color: #343b34;
+  color: #eff4ee;
+}
+.report-page .spending-report > div:first-child p:first-child {
+  color: #a8b4aa;
+}
+.report-page .spending-report svg > path {
+  fill: #e3eee4;
+}
+.report-page .spending-report button[aria-pressed="true"] {
+  background: #29352a;
+  color: #eff6ee;
+}
+.report-page .spending-report button[aria-pressed="false"] {
+  color: #b1bdb2;
+}
+.report-page .spending-report button[aria-pressed="false"]:not(:disabled):hover {
+  background: #263128;
+  color: #fff;
+}
+.report-page .spending-report button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}

@@ -9,6 +9,7 @@ import { KeysPage } from "./pages/KeysPage";
 import { TracePage } from "./pages/TracePage";
 import { DocsPage } from "./pages/docs/DocsPage";
 import { RoutingDemoPage } from "./pages/demo/RoutingDemoPage";
+import { DemoReportPage } from "./pages/demo/DemoReportPage";
 
 /** R13.2: the dashboard's side of "replace the localStorage key field with the
  * session" — every route below this gate needs `GET /v1/auth/me` to have resolved to
@@ -35,11 +36,12 @@ export function App() {
   return (
     <Routes>
       <Route path="/" element={<HomePage />} />
+      <Route path="/demo" element={<Navigate to="/demo/routing" replace />} />
+      <Route path="/demo/routing" element={<RoutingDemoPage />} />
+      <Route path="/demo/report" element={<DemoReportPage />} />
       <Route element={<DashboardLayout />}>
         {/* /demo/routing replaces the old /demo page — this redirect keeps any
             already-shared /demo link working. */}
-        <Route path="/demo" element={<Navigate to="/demo/routing" replace />} />
-        <Route path="/demo/routing" element={<RoutingDemoPage />} />
         <Route path="/signup" element={<SignupPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route
