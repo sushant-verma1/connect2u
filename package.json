@@ -9,6 +9,7 @@
   },
   "scripts": {
     "dev": "pnpm --parallel --filter @otp-router/api --filter @otp-router/worker dev",
+    "dev:demo": "pnpm --parallel --filter @otp-router/api --filter @otp-router/dashboard dev",
     "build": "pnpm -r build",
     "typecheck": "pnpm -r typecheck",
     "lint": "eslint .",
